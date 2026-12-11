@@ -572,10 +572,17 @@ class _AuthPageWidgetState extends State<AuthPageWidget>
                                                           EdgeInsets.all(24.0),
                                                       suffixIcon: InkWell(
                                                         onTap: () async {
-                                                          safeSetState(() => _model
-                                                                  .passwordVisibility =
-                                                              !_model
-                                                                  .passwordVisibility);
+                                                          await ffTogglePasswordVisibility(
+                                                            _model
+                                                                .passwordFocusNode,
+                                                            _model
+                                                                .passwordTextController,
+                                                            () => safeSetState(
+                                                                () => _model
+                                                                        .passwordVisibility =
+                                                                    !_model
+                                                                        .passwordVisibility),
+                                                          );
                                                         },
                                                         focusNode: _model
                                                             .passwordPasswordVisibilityFocusNode
@@ -666,6 +673,95 @@ class _AuthPageWidgetState extends State<AuthPageWidget>
                                                           context.mounted);
                                                     },
                                                     text: 'Iniciar sesión',
+                                                    options: FFButtonOptions(
+                                                      width: 230.0,
+                                                      height: 52.0,
+                                                      padding:
+                                                          EdgeInsetsDirectional
+                                                              .fromSTEB(
+                                                                  0.0,
+                                                                  0.0,
+                                                                  0.0,
+                                                                  0.0),
+                                                      iconPadding:
+                                                          EdgeInsetsDirectional
+                                                              .fromSTEB(
+                                                                  0.0,
+                                                                  0.0,
+                                                                  0.0,
+                                                                  0.0),
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .primary,
+                                                      textStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .titleSmall
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .interTight(
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .titleSmall
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .titleSmall
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: Colors
+                                                                    .white,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .titleSmall
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .titleSmall
+                                                                    .fontStyle,
+                                                              ),
+                                                      elevation: 3.0,
+                                                      borderSide: BorderSide(
+                                                        color:
+                                                            Colors.transparent,
+                                                        width: 1.0,
+                                                      ),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              40.0),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              Align(
+                                                alignment: AlignmentDirectional(
+                                                    0.0, 0.0),
+                                                child: Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(
+                                                          0.0, 0.0, 0.0, 16.0),
+                                                  child: FFButtonWidget(
+                                                    onPressed: () async {
+                                                      GoRouter.of(context)
+                                                          .prepareAuthEvent();
+                                                      final user =
+                                                          await authManager
+                                                              .signInAnonymously(
+                                                                  context);
+                                                      if (user == null) {
+                                                        return;
+                                                      }
+
+                                                      context.goNamedAuth(
+                                                          HomePageWidget
+                                                              .routeName,
+                                                          context.mounted);
+                                                    },
+                                                    text:
+                                                        'Continuar como invitado\n',
                                                     options: FFButtonOptions(
                                                       width: 230.0,
                                                       height: 52.0,
@@ -1193,10 +1289,17 @@ class _AuthPageWidgetState extends State<AuthPageWidget>
                                                           EdgeInsets.all(24.0),
                                                       suffixIcon: InkWell(
                                                         onTap: () async {
-                                                          safeSetState(() => _model
-                                                                  .passwordCreateVisibility =
-                                                              !_model
-                                                                  .passwordCreateVisibility);
+                                                          await ffTogglePasswordVisibility(
+                                                            _model
+                                                                .passwordCreateFocusNode,
+                                                            _model
+                                                                .passwordCreateTextController,
+                                                            () => safeSetState(
+                                                                () => _model
+                                                                        .passwordCreateVisibility =
+                                                                    !_model
+                                                                        .passwordCreateVisibility),
+                                                          );
                                                         },
                                                         focusNode: _model
                                                             .passwordCreatePasswordVisibilityFocusNode
@@ -1358,10 +1461,17 @@ class _AuthPageWidgetState extends State<AuthPageWidget>
                                                           EdgeInsets.all(24.0),
                                                       suffixIcon: InkWell(
                                                         onTap: () async {
-                                                          safeSetState(() => _model
-                                                                  .passwordConfirmVisibility =
-                                                              !_model
-                                                                  .passwordConfirmVisibility);
+                                                          await ffTogglePasswordVisibility(
+                                                            _model
+                                                                .passwordConfirmFocusNode,
+                                                            _model
+                                                                .passwordConfirmTextController,
+                                                            () => safeSetState(
+                                                                () => _model
+                                                                        .passwordConfirmVisibility =
+                                                                    !_model
+                                                                        .passwordConfirmVisibility),
+                                                          );
                                                         },
                                                         focusNode: _model
                                                             .passwordConfirmPasswordVisibilityFocusNode

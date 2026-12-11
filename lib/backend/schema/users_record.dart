@@ -50,6 +50,11 @@ class UsersRecord extends FirestoreRecord {
   String get direccion => _direccion ?? '';
   bool hasDireccion() => _direccion != null;
 
+  // "rol" field.
+  String? _rol;
+  String get rol => _rol ?? '';
+  bool hasRol() => _rol != null;
+
   void _initializeFields() {
     _email = snapshotData['email'] as String?;
     _displayName = snapshotData['display_name'] as String?;
@@ -58,6 +63,7 @@ class UsersRecord extends FirestoreRecord {
     _createdTime = snapshotData['created_time'] as DateTime?;
     _phoneNumber = snapshotData['phone_number'] as String?;
     _direccion = snapshotData['direccion'] as String?;
+    _rol = snapshotData['rol'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -100,6 +106,7 @@ Map<String, dynamic> createUsersRecordData({
   DateTime? createdTime,
   String? phoneNumber,
   String? direccion,
+  String? rol,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -110,6 +117,7 @@ Map<String, dynamic> createUsersRecordData({
       'created_time': createdTime,
       'phone_number': phoneNumber,
       'direccion': direccion,
+      'rol': rol,
     }.withoutNulls,
   );
 
@@ -127,7 +135,8 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e1?.uid == e2?.uid &&
         e1?.createdTime == e2?.createdTime &&
         e1?.phoneNumber == e2?.phoneNumber &&
-        e1?.direccion == e2?.direccion;
+        e1?.direccion == e2?.direccion &&
+        e1?.rol == e2?.rol;
   }
 
   @override
@@ -138,7 +147,8 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e?.uid,
         e?.createdTime,
         e?.phoneNumber,
-        e?.direccion
+        e?.direccion,
+        e?.rol
       ]);
 
   @override
