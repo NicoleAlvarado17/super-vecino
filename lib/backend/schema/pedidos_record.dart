@@ -40,12 +40,30 @@ class PedidosRecord extends FirestoreRecord {
   String get resumen => _resumen ?? '';
   bool hasResumen() => _resumen != null;
 
+  // "direccion" field.
+  String? _direccion;
+  String get direccion => _direccion ?? '';
+  bool hasDireccion() => _direccion != null;
+
+  // "metodoPago" field.
+  String? _metodoPago;
+  String get metodoPago => _metodoPago ?? '';
+  bool hasMetodoPago() => _metodoPago != null;
+
+  // "telefono" field.
+  String? _telefono;
+  String get telefono => _telefono ?? '';
+  bool hasTelefono() => _telefono != null;
+
   void _initializeFields() {
     _uid = snapshotData['uid'] as String?;
     _total = castToType<double>(snapshotData['total']);
     _fecha = snapshotData['fecha'] as DateTime?;
     _estado = snapshotData['estado'] as String?;
     _resumen = snapshotData['resumen'] as String?;
+    _direccion = snapshotData['direccion'] as String?;
+    _metodoPago = snapshotData['metodoPago'] as String?;
+    _telefono = snapshotData['telefono'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -87,6 +105,9 @@ Map<String, dynamic> createPedidosRecordData({
   DateTime? fecha,
   String? estado,
   String? resumen,
+  String? direccion,
+  String? metodoPago,
+  String? telefono,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -95,6 +116,9 @@ Map<String, dynamic> createPedidosRecordData({
       'fecha': fecha,
       'estado': estado,
       'resumen': resumen,
+      'direccion': direccion,
+      'metodoPago': metodoPago,
+      'telefono': telefono,
     }.withoutNulls,
   );
 
@@ -110,12 +134,23 @@ class PedidosRecordDocumentEquality implements Equality<PedidosRecord> {
         e1?.total == e2?.total &&
         e1?.fecha == e2?.fecha &&
         e1?.estado == e2?.estado &&
-        e1?.resumen == e2?.resumen;
+        e1?.resumen == e2?.resumen &&
+        e1?.direccion == e2?.direccion &&
+        e1?.metodoPago == e2?.metodoPago &&
+        e1?.telefono == e2?.telefono;
   }
 
   @override
-  int hash(PedidosRecord? e) => const ListEquality()
-      .hash([e?.uid, e?.total, e?.fecha, e?.estado, e?.resumen]);
+  int hash(PedidosRecord? e) => const ListEquality().hash([
+        e?.uid,
+        e?.total,
+        e?.fecha,
+        e?.estado,
+        e?.resumen,
+        e?.direccion,
+        e?.metodoPago,
+        e?.telefono
+      ]);
 
   @override
   bool isValidKey(Object? o) => o is PedidosRecord;
