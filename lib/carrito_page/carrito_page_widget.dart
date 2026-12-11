@@ -78,9 +78,11 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
         body: SafeArea(
           top: true,
           child: Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 16.0),
+            padding: EdgeInsetsDirectional.fromSTEB(16.0, 16.0, 16.0, 16.0),
             child: Column(
               mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: (FFCrossAxisAlignment.stretch).flutterValue,
+              textBaseline: TextBaseline.alphabetic,
               children: [
                 StreamBuilder<List<CarritoRecord>>(
                   stream: queryCarritoRecord(
@@ -342,7 +344,7 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
                     ),
                   ),
                 ),
-              ],
+              ].divide(SizedBox(height: 16.0)),
             ),
           ),
         ),
