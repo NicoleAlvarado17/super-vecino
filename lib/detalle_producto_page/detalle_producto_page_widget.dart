@@ -5,6 +5,7 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'detalle_producto_page_model.dart';
@@ -309,6 +310,15 @@ class _DetalleProductoPageWidgetState extends State<DetalleProductoPageWidget> {
                     elevation: 0.0,
                     borderRadius: BorderRadius.circular(8.0),
                   ),
+                ),
+                custom_widgets.StockBadge(
+                  stock: widget.producto!.stock,
+                ),
+                custom_widgets.PriceTag(
+                  precio: widget.producto!.precio,
+                ),
+                custom_widgets.RatingStars(
+                  rating: 4.5,
                 ),
               ],
             ),
