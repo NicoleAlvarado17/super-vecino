@@ -277,6 +277,23 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
                               currentUserDocument?.direccion, ''),
                           metodoPago: _model.dropDownValue,
                         ));
+                    await showDialog(
+                      context: context,
+                      builder: (alertDialogContext) {
+                        return AlertDialog(
+                          title: Text('¡Pedido exitoso!'),
+                          content: Text(
+                              'Tu pedido fue recibido y se entregará en la dirección indicada. Gracias por tu compra.'),
+                          actions: [
+                            TextButton(
+                              onPressed: () =>
+                                  Navigator.pop(alertDialogContext),
+                              child: Text('Aceptar'),
+                            ),
+                          ],
+                        );
+                      },
+                    );
                   },
                   text: 'Confirmar pedido',
                   options: FFButtonOptions(
