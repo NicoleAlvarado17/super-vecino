@@ -480,6 +480,13 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
                           total: functions.calcularTotalCarrito(
                               _model.itemsCarrito!.toList()),
                         ));
+                    for (int loop1Index = 0; loop1Index >= 0; loop1Index++) {
+                      final loop$1Items = _model.itemsCarrito;
+                      if (loop$1Items == null ||
+                          loop1Index >= loop$1Items.length) break;
+                      final currentLoop1Item = loop$1Items[loop1Index];
+                      await currentLoop1Item.reference.delete();
+                    }
                     await showDialog(
                       context: context,
                       builder: (alertDialogContext) {
