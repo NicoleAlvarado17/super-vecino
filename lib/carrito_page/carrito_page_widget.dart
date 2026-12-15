@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
+import '/flutter_flow/custom_functions.dart' as functions;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'carrito_page_model.dart';
@@ -462,6 +463,10 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
                 ),
                 FFButtonWidget(
                   onPressed: () async {
+                    _model.itemsCarrito = await queryCarritoRecordOnce(
+                      parent: currentUserReference,
+                    );
+
                     await PedidosRecord.collection
                         .doc()
                         .set(createPedidosRecordData(
@@ -472,6 +477,8 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
                           direccion: _model.textController1.text,
                           metodoPago: _model.dropDownValue,
                           telefono: _model.textController2.text,
+                          total: functions.calcularTotalCarrito(
+                              _model.itemsCarrito!.toList()),
                         ));
                     await showDialog(
                       context: context,
@@ -490,6 +497,8 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
                         );
                       },
                     );
+
+                    safeSetState(() {});
                   },
                   text: 'Confirmar pedido',
                   options: FFButtonOptions(

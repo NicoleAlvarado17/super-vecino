@@ -1,3 +1,4 @@
+import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'carrito_page_widget.dart' show CarritoPageWidget;
@@ -17,6 +18,8 @@ class CarritoPageModel extends FlutterFlowModel<CarritoPageWidget> {
   // State field(s) for DropDown widget.
   String? dropDownValue;
   FormFieldController<String>? dropDownValueController;
+  // Stores action output result for [Firestore Query - Query a collection] action in Button widget.
+  List<CarritoRecord>? itemsCarrito;
 
   @override
   void initState(BuildContext context) {}
