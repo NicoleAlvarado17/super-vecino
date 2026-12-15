@@ -337,7 +337,7 @@ class _AuthPageWidgetState extends State<AuthPageWidget>
                                                         .emailAddressTextController,
                                                     focusNode: _model
                                                         .emailAddressFocusNode,
-                                                    autofocus: true,
+                                                    autofocus: false,
                                                     autofillHints: [
                                                       AutofillHints.email
                                                     ],
